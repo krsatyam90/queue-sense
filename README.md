@@ -1,17 +1,15 @@
 # Queue Sense
 
-Which service requests should go straight to a specialist? Raise the confidence threshold and compare errors with the work left for human review.
+Queue Sense routes a support ticket to billing, access or reliability, or leaves it for manual review. The interesting decision is how much review work to accept to avoid a wrong transfer.
 
-Open index.html directly in a browser. No installation or account required.
+## Try it
 
-## How to interpret the result
+Open `index.html` in a browser and enter `invoice missing`. Raise the threshold and compare the routing errors and review count. Then enter a ticket with only one recognized word. It goes to review regardless of the threshold.
 
-A multinomial Naive Bayes classifier learns from 18 fictional tickets with equal class priors and add-one smoothing. Each input term votes once. The score is uncalibrated. Fewer than two known words trigger review. The 12 hand-labelled checks are a small diagnostic set. Public examples never enter training. Before launch, shadow-test on recent tickets and measure incorrect transfers and reviewer time.
+The classifier uses multinomial Naive Bayes with add-one smoothing and equal class priors. It counts each recognized term once. The score is uncalibrated. The 18 training tickets and 12 labelled checks are fictional.
 
-## Refresh public data
+## Optional public examples
 
-Run `python serve.py` here and open http://127.0.0.1:8011 to use a local connection to the public provider. No account required. Refreshes are manual. Public services can be rate limited.
+Run `python serve.py` and open [localhost on port 8011](http://127.0.0.1:8011). The public feed uses issues from Microsoft’s VS Code repository. These examples stay out of the training set.
 
-## Check the implementation
-
-Run `node test.cjs` with Node.js 20 or later from the repository root.
+Run `node test.cjs` with Node.js 20 or later to check routing and fallback behavior.
